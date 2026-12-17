@@ -13,6 +13,11 @@ Everything that happened in the last 24 hours, in about two minutes.</p>
   <img alt="Backend" src="https://img.shields.io/badge/backend-Supabase-3ECF8E?logo=supabase&logoColor=white" />
   <img alt="Push" src="https://img.shields.io/badge/push-Firebase%20Cloud%20Messaging-FFCA28?logo=firebase&logoColor=black" />
   <img alt="Min SDK" src="https://img.shields.io/badge/minSdk-26-blue" />
+  <a href="https://github.com/Wangunda/skyweb/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Wangunda/skyweb?label=download&color=D62828" /></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Wangunda/skyweb/releases/latest"><b>⬇️ Download the latest APK</b></a>
 </p>
 
 ---
@@ -34,6 +39,17 @@ At **8:00 AM** your phone gets a "Good morning" notification telling you how man
 <p align="center">
   <img src="brand/screens.png" alt="Skyweb app screens: morning brief, country filter, story summary" width="900" />
 </p>
+
+---
+
+## 📲 Download & install
+
+1. On your Android phone, open the **[latest release](https://github.com/Wangunda/skyweb/releases/latest)**.
+2. Under **Assets**, tap **`Skyweb-vX.X.apk`** to download it.
+3. Open the downloaded file. If Android asks, allow **Install unknown apps** for your browser or file manager.
+4. Tap **Install**, open Skyweb, and sign up or **continue as a guest**.
+
+> Requires **Android 8.0 (Oreo) or newer**. Play Protect may warn you because the app isn't from the Play Store yet. Tap **More details → Install anyway**.
 
 ---
 

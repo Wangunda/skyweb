@@ -9,6 +9,8 @@ captures/
 .cxx/
 *.apk
 *.aab
+# Local copies of release builds (uploaded to GitHub Releases, not committed)
+release/
 
 # Kotlin compiler caches
 .kotlin/
