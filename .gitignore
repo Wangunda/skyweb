@@ -1,0 +1,28 @@
+*.iml
+.gradle/
+local.properties
+.idea/
+.DS_Store
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+
+# Kotlin compiler caches
+.kotlin/
+
+# Supabase CLI local state (linked project details)
+supabase/.temp/
+supabase/.branches/
+
+# Secrets — never commit these
+.env
+.env.*
+service-account*.json
+*.jks
+*.keystore
+
+# Firebase config — each developer downloads their own (see README)
+app/google-services.json

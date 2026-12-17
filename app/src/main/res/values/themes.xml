@@ -1,0 +1,6 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.Skyweb" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor" tools:targetApi="21">#120B0B</item>
+        <item name="android:windowBackground">#120B0B</item>
+    </style>
+</resources>

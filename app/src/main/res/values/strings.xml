@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Skyweb</string>
+    <string name="morning_brief_channel_id">morning_brief</string>
+    <string name="morning_brief_channel_name">Morning brief</string>
+</resources>
