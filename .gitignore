@@ -28,3 +28,11 @@ service-account*.json
 
 # Firebase config — each developer downloads their own (see README)
 app/google-services.json
+
+# iOS: generated Xcode project, build output, local Supabase config
+ios/Secrets.xcconfig
+ios/*.xcodeproj/
+ios/build/
+xcuserdata/
+DerivedData/
+*.ipa

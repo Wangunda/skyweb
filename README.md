@@ -8,7 +8,7 @@
 Everything that happened in the last 24 hours, in about two minutes.</p>
 
 <p align="center">
-  <img alt="Platform" src="https://img.shields.io/badge/platform-Android-3DDC84?logo=android&logoColor=white" />
+  <img alt="Platform" src="https://img.shields.io/badge/platform-Android%20%7C%20iOS-3DDC84?logo=android&logoColor=white" />
   <img alt="Kotlin" src="https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white" />
   <img alt="Backend" src="https://img.shields.io/badge/backend-Supabase-3ECF8E?logo=supabase&logoColor=white" />
   <img alt="Push" src="https://img.shields.io/badge/push-Firebase%20Cloud%20Messaging-FFCA28?logo=firebase&logoColor=black" />
@@ -24,7 +24,7 @@ Everything that happened in the last 24 hours, in about two minutes.</p>
 
 ## What is Skyweb?
 
-Skyweb is an Android news app that saves you time. Most of us don't have an hour every morning to scroll through ten news sites, five WhatsApp groups and a timeline full of noise just to find out what matters.
+Skyweb is a news app for Android and iPhone that saves you time. Most of us don't have an hour every morning to scroll through ten news sites, five WhatsApp groups and a timeline full of noise just to find out what matters.
 
 Skyweb does that work for you. Every couple of hours it reads trusted news sources from Kenya, the rest of Africa and the world. AI turns each story into a **three-line briefing**:
 
@@ -50,6 +50,10 @@ At **8:00 AM** your phone gets a "Good morning" notification telling you how man
 4. Tap **Install**, open Skyweb, and sign up or **continue as a guest**.
 
 > Requires **Android 8.0 (Oreo) or newer**. Play Protect may warn you because the app isn't from the Play Store yet. Tap **More details → Install anyway**.
+
+### iPhone (test build)
+
+The iPhone app isn't on the App Store yet. GitHub builds a test installer (`Skyweb-unsigned.ipa`) on every change: go to **Actions → iOS build**, open the latest run and download it under **Artifacts**. You then sign and install it with your own Apple ID using [Sideloadly](https://sideloadly.io). See **[ios/README.md](ios/README.md)** for the step-by-step guide. Requires **iOS 16 or newer**.
 
 ---
 
@@ -106,7 +110,7 @@ flowchart LR
     B --> D[🤖 AI summary<br/>Groq LLM]
     D --> B
     B --> E[(Supabase Postgres<br/>stories)]
-    E --> F[📱 Skyweb Android app]
+    E --> F[📱 Skyweb Android & iOS apps]
     G[⏰ pg_cron<br/>08:00 EAT] --> H[Edge Function<br/>send-morning-brief]
     H --> I[Firebase Cloud Messaging]
     I --> F
@@ -116,7 +120,7 @@ flowchart LR
 2. **Summarize.** Each new headline goes to an LLM (via Groq), which returns a neutral three-sentence briefing as JSON.
 3. **Store.** Briefings are saved to Postgres. A cron job removes anything older than 24 hours every hour.
 4. **Notify.** At 08:00 East Africa Time, a second Edge Function sends each registered device a push notification with its story count.
-5. **Read.** The Android app loads the brief, filtered by the reader's country and categories.
+5. **Read.** The Android and iOS apps load the brief, filtered by the reader's country and categories.
 
 ---
 
@@ -125,6 +129,7 @@ flowchart LR
 | Layer | Technology |
 |---|---|
 | Android app | Kotlin, Jetpack Compose, Material 3, Navigation Compose |
+| iOS app | Swift, SwiftUI (iOS 16+), URLSession, Keychain; project generated with XcodeGen, built by GitHub Actions |
 | Networking | OkHttp + kotlinx.serialization (talks to Supabase REST and Auth directly) |
 | Secure storage | AndroidX Security (EncryptedSharedPreferences) |
 | Push notifications | Firebase Cloud Messaging |
@@ -147,6 +152,10 @@ skyweb/
 │           ├── components/           # StoryCard, CategoryChip, buttons
 │           ├── navigation/           # NavHost
 │           └── theme/                # Colours, typography
+├── ios/                              # iPhone app (SwiftUI), see ios/README.md
+│   ├── project.yml                   # XcodeGen spec
+│   └── Skyweb/                       # Data layer, app state, screens
+├── .github/workflows/ios.yml         # Builds the unsigned .ipa on GitHub
 ├── supabase/
 │   ├── functions/
 │   │   ├── collect-and-summarize/    # RSS collector + AI summarizer

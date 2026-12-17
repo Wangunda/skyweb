@@ -1,0 +1,8 @@
+// Shared build settings. Supabase credentials come from Secrets.xcconfig,
+// which is gitignored. Create it with scripts/ios-secrets.sh (reads
+// local.properties) or copy Secrets.example.xcconfig. If it's missing, the
+// app builds anyway and shows sample stories.
+SUPABASE_URL =
+SUPABASE_ANON_KEY =
+
+#include? "Secrets.xcconfig"
